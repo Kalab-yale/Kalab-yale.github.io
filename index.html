@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalab Dagem · Yale SOM MBA '28</title>
+<meta name="description" content="Kalab Dagem: engineer, ex-McKinsey consultant across Africa, Yale SOM MBA '28, building with AI agents.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #faf8f4;
+    --card: #ffffff;
+    --ink: #15171b;
+    --muted: #5b6270;
+    --line: #e6e1d8;
+    --accent: #00356b;      /* Yale blue */
+    --accent-soft: #e8eef6;
+    --warm: #b47a0c;
+    --shadow: 0 1px 2px rgba(20,23,27,.04), 0 8px 24px rgba(20,23,27,.06);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0f1115;
+      --card: #171a20;
+      --ink: #eef0f3;
+      --muted: #9aa3b2;
+      --line: #262b34;
+      --accent: #7fb2ff;
+      --accent-soft: #16233a;
+      --warm: #f0b544;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.6 Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-family: Fraunces, serif; font-weight: 650; font-size: 19px; color: var(--ink); }
+  .navlinks { display: flex; gap: 22px; align-items: center; font-size: 14px; }
+  .navlinks a { color: var(--muted); }
+  .navlinks a.btn { color: #fff; }
+  @media (max-width: 760px) { .navlinks a:not(.btn) { display: none; } }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    padding: 10px 16px; border-radius: 999px; font: 600 14px Inter, sans-serif;
+    background: var(--accent); color: #fff; border: 1px solid var(--accent);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s;
+  }
+  @media (prefers-color-scheme: dark) { .btn { color: #0f1115 !important; } }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn.ghost { background: transparent; color: var(--ink) !important; border-color: var(--line); }
+  .btn.ghost[aria-expanded="true"] { border-color: var(--accent); color: var(--accent) !important; }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* Hero */
+  .hero { padding: 72px 0 60px; display: grid; grid-template-columns: 1.45fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 44px; gap: 32px; } }
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 12.5px; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+  h1 { font-family: Fraunces, serif; font-weight: 650; font-size: clamp(44px, 7vw, 72px); line-height: 1.02; margin: 14px 0 10px; letter-spacing: -.02em; }
+  .contact-line { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; color: var(--muted); margin-bottom: 22px; }
+  .contact-line a { color: var(--ink); font-weight: 500; }
+  .contact-line svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 6px; color: var(--accent); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+  .lead strong { color: var(--ink); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Contact reveal */
+  .reveal-panel {
+    margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 14px 16px; max-width: 560px;
+    display: none; animation: drop .18s ease;
+  }
+  .reveal-panel.open { display: block; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  .rp-label { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+  .rp-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .rp-value { font-size: 16px; font-weight: 600; color: var(--ink); word-break: break-all; margin-right: auto; }
+  .small-btn {
+    font: 500 13px Inter, sans-serif; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--line); background: transparent; color: var(--ink); text-decoration: none !important;
+  }
+  .small-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .rp-list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .rp-list li { padding: 10px 0; border-top: 1px dashed var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .rp-list small { display: block; color: var(--muted); font-size: 13.5px; }
+
+  /* Now card */
+  .now-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 22px 22px 8px; }
+  .now-card .rp-label { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #2fb36d; box-shadow: 0 0 0 4px color-mix(in srgb, #2fb36d 20%, transparent); }
+  .now-card ul { list-style: none; padding: 0; margin: 10px 0 0; }
+  .now-card li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .now-card li:first-child { border-top: 0; }
+  .now-card li span { display: block; font-size: 13px; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+  h2 { font-family: Fraunces, serif; font-weight: 650; font-size: clamp(28px, 4vw, 38px); letter-spacing: -.01em; margin: 0; }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--muted); }
+
+  /* Themes */
+  .themes { display: grid; gap: 14px; }
+  .theme { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; }
+  .theme.wide { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px 28px; align-items: start; }
+  .theme.wide .tags { grid-column: 2; margin-top: 4px; }
+  @media (max-width: 760px) { .theme.wide { grid-template-columns: 1fr; } .theme.wide .tags { grid-column: 1; } }
+  .theme .n { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--warm); }
+  .theme h4 { font-family: Fraunces, serif; font-size: 21px; font-weight: 650; margin: 6px 0 8px; line-height: 1.25; }
+  .theme p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .theme.wide p { margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .tag { font-size: 12.5px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+
+  .firm { border: 1px solid var(--accent); border-radius: 18px; padding: 18px; background: color-mix(in srgb, var(--accent) 4%, var(--paper)); }
+  .firm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 24px; flex-wrap: wrap; padding: 4px 4px 16px; }
+  .firm-name { font-family: Fraunces, serif; font-weight: 650; font-size: 24px; line-height: 1.2; }
+  .firm-name span { display: block; font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .ladder { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13.5px; font-weight: 600; }
+  .ladder .step { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+  .ladder .step.top { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .ladder .step.top { color: #0f1115; } }
+  .ladder .arrow { color: var(--muted); font-weight: 400; }
+  .award { width: 100%; font-size: 14px; color: var(--muted); }
+  .award b { color: var(--warm); font-weight: 600; }
+  .firm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .firm-grid { grid-template-columns: 1fr; } }
+
+  /* Project */
+  .project { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .project { grid-template-columns: 1fr; } }
+  .shot { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; background: var(--card); margin: 0; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { font-size: 13px; color: var(--muted); padding: 10px 14px; border-top: 1px solid var(--line); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .tab { font: 500 13px Inter, sans-serif; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; }
+  .tab[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
+  .badge { display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--warm) 16%, transparent); color: var(--warm); font-weight: 500; }
+  h3 { font-family: Fraunces, serif; font-weight: 650; font-size: 26px; margin: 10px 0 8px; }
+  .project p { color: var(--muted); margin: 0 0 14px; }
+  ul.clean { list-style: none; padding: 0; margin: 0 0 18px; }
+  ul.clean li { padding: 9px 0 9px 26px; border-bottom: 1px dashed var(--line); position: relative; font-size: 15px; }
+  ul.clean li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+  ul.clean li b { font-weight: 600; }
+
+  /* TA cards */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card .n { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--warm); }
+  .card h4 { font-family: Fraunces, serif; font-size: 21px; font-weight: 650; margin: 6px 0 8px; line-height: 1.25; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Timeline */
+  .tl { position: relative; margin-left: 8px; }
+  .tl::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .item { position: relative; padding: 0 0 26px 30px; }
+  .item::before { content: ""; position: absolute; left: -5px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
+  .item.now::before { background: var(--accent); }
+  .when { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--muted); }
+  .item h4 { margin: 2px 0 4px; font-size: 18px; font-weight: 600; }
+  .item h4 span { font-weight: 400; color: var(--muted); }
+  .item p { margin: 0; color: var(--muted); font-size: 15px; max-width: 46em; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+ "; }
+  details[open] summary::before { content: "– "; }
+  .proj { display: grid; gap: 10px; margin-top: 12px; }
+  .proj div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14.5px; color: var(--muted); }
+  .proj b { color: var(--ink); display: block; font-weight: 600; margin-bottom: 2px; }
+
+  /* Ask panel */
+  .ask-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
+  @media (max-width: 900px) { .ask-wrap { grid-template-columns: 1fr; gap: 24px; } }
+  .ask-wrap > div > p { color: var(--muted); margin: 14px 0 0; max-width: 30em; }
+  .ask { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .ask-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .ask-title { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .ask-note { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+  .ask-body { padding: 18px; min-height: 230px; display: flex; flex-direction: column; gap: 12px; }
+  .bubble { max-width: 92%; padding: 11px 14px; border-radius: 14px; font-size: 14.5px; line-height: 1.55; }
+  .bubble.q { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+  @media (prefers-color-scheme: dark) { .bubble.q { color: #0f1115; } }
+  .bubble.a { align-self: flex-start; background: var(--accent-soft); border-bottom-left-radius: 4px; }
+  .caret { display: inline-block; width: 7px; height: 1em; background: var(--ink); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 18px; }
+  .chip { font: 500 13px Inter, sans-serif; padding: 7px 12px; border-radius: 999px; cursor: pointer; background: transparent; color: var(--ink); border: 1px solid var(--line); transition: all .15s; }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.used { opacity: .5; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 48px 0 64px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .foot h2 { font-size: 30px; }
+  .fine { font-size: 13px; color: var(--muted); margin-top: 28px; }
+
+  .fade { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+  .fade.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .fade { opacity: 1; transform: none; transition: none; }
+    .caret, .reveal-panel { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Kalab Dagem</a>
+    <div class="navlinks">
+      <a href="#themes">Themes</a>
+      <a href="#journey">Journey</a>
+      <a href="#built">Built at Yale</a>
+      <a href="#ta">Why TA</a>
+      <a class="btn" href="assets/Kalab-Dagem-Resume.pdf" target="_blank" rel="noopener">1-page résumé ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Yale SOM MBA '28 · Engineer · Ex-McKinsey, Addis Ababa</div>
+      <h1>Kalab Dagem</h1>
+      <div class="contact-line">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+12032859611">(203) 285-9611</a></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>New Haven, CT</span>
+      </div>
+      <p class="lead">I turn ideas into things that actually run: for four years as a <strong>McKinsey consultant across Africa</strong>, and now by <strong>building AI agents</strong> at Yale.</p>
+      <div class="cta">
+        <a class="btn" href="assets/Kalab-Dagem-Resume.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+          View the 1-page résumé
+        </a>
+        <button class="btn ghost" data-reveal="email" aria-expanded="false" aria-controls="reveal">Email</button>
+        <button class="btn ghost" data-reveal="linkedin" aria-expanded="false" aria-controls="reveal">LinkedIn</button>
+        <button class="btn ghost" data-reveal="github" aria-expanded="false" aria-controls="reveal">GitHub</button>
+      </div>
+      <div class="reveal-panel" id="reveal" role="region" aria-live="polite"></div>
+    </div>
+
+    <aside class="now-card" aria-label="Right now">
+      <div class="rp-label"><span class="dot"></span> Right now</div>
+      <ul>
+        <li>First-year MBA at Yale SOM<span>Class of 2028 · Cogan Family Scholarship recipient</span></li>
+        <li>Research Assistant<span>Chief Executive Leadership Institute</span></li>
+        <li>Co-leading operations and logistics<span>Yale Black Venture Summit</span></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- THEMES -->
+  <section id="themes" class="fade">
+    <div class="sec-head">
+      <h2>The threads in my story</h2>
+      <span class="kicker">five themes from before Yale, three of them at McKinsey</span>
+    </div>
+    <div class="themes">
+      <div class="theme wide">
+        <div>
+          <div class="n">01 · Engineer first</div>
+          <h4>I started on the factory floor</h4>
+        </div>
+        <p>I trained as an electromechanical engineer, then planned maintenance for a high-volume soap production line and sold industrial marking machines to plant managers.</p>
+        <div class="tags"><span class="tag">BSc, Very Great Distinction</span><span class="tag">10–20% less downtime</span><span class="tag">+25% sales, 50+ accounts</span></div>
+      </div>
+
+      <div class="firm">
+        <div class="firm-head">
+          <div class="firm-name">McKinsey &amp; Company<span>Addis Ababa · 2022–2026 · four years</span></div>
+          <div class="ladder" aria-label="Promoted from Junior Fellow to Business Analyst to Associate">
+            <span class="step">Junior Fellow</span><span class="arrow">→</span>
+            <span class="step">Business Analyst</span><span class="arrow">→</span>
+            <span class="step top">Associate</span>
+          </div>
+          <div class="award">Promoted twice, and selected for the <b>2026 Marvin Award</b>, the office's highest annual honor for client leadership.</div>
+        </div>
+        <div class="firm-grid">
+          <div class="theme">
+            <div class="n">02 · Large-scale delivery</div>
+            <h4>Keeping a continent-wide program on track</h4>
+            <p>I ran the project office for a COVID-19 vaccine program across Africa: daily war rooms, country tracking, and a dashboard I specified with the developers.</p>
+            <div class="tags"><span class="tag">45M+ vaccines</span><span class="tag">45+ countries</span><span class="tag">2× data on dashboards</span></div>
+          </div>
+          <div class="theme">
+            <div class="n">03 · Founders &amp; capital</div>
+            <h4>Working with founders and investors</h4>
+            <p>I advised startup CEOs on operations, unit economics, and fundraising, and built business cases for national strategy projects, including a minerals strategy a ministry published to attract investors.</p>
+            <div class="tags"><span class="tag">4 startups · $10M target</span><span class="tag">$1B+ minerals opportunities</span><span class="tag">$1.5–2B housing savings</span></div>
+          </div>
+          <div class="theme">
+            <div class="n">04 · People &amp; change</div>
+            <h4>Helping people change how they work</h4>
+            <p>I coached a global foundation's staff through a move to agile ways of working until the new habits stuck. Outside work, I led a large church youth group. Both are the closest I've come to teaching.</p>
+            <div class="tags"><span class="tag">30+ staff coached</span><span class="tag">25% faster delivery</span><span class="tag">400+ member youth group</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theme wide">
+        <div>
+          <div class="n">05 · Building things · side project</div>
+          <h4>Making things, not just recommending them</h4>
+        </div>
+        <p>Alongside McKinsey, I co-founded Guzoye, a minibus-hailing app prototype for Addis Ababa, where I led product with a two-person engineering team. At Yale, that itch turned into building AI agents.</p>
+        <div class="tags"><span class="tag">Guzoye, 2023–2025</span><span class="tag">Product lead</span><span class="tag">Stagecraft AI</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey" class="fade">
+    <div class="sec-head">
+      <h2>The journey</h2>
+      <span class="kicker">Addis Ababa → New Haven</span>
+    </div>
+    <div class="tl">
+      <div class="item now">
+        <div class="when">2026 – 2028</div>
+        <h4>Yale School of Management <span>· MBA</span></h4>
+        <p>Cogan Family Yale SOM Alumni Fund Scholarship recipient. Research Assistant at the Chief Executive Leadership Institute; Operations and Logistics Co-Lead, Yale Black Venture Summit; member of the Tech, PE/VC, and Africa Business &amp; Society clubs.</p>
+      </div>
+      <div class="item">
+        <div class="when">2022 – 2026</div>
+        <h4>McKinsey &amp; Company <span>· Addis Ababa</span></h4>
+        <p>Junior Fellow → Business Analyst → Associate. Selected for the 2026 Marvin Award, the office's highest annual honor for role models of firm values and client leadership.</p>
+        <details>
+          <summary>Selected projects</summary>
+          <div class="proj">
+            <div><b>Startup business building · venture accelerator</b>Advised the CEOs of 4 startups on strategy and operations; built go-to-market playbooks, financial models, and pitch decks; ran investor workshops with 10+ investors.</div>
+            <div><b>Operating model transformation · global philanthropic foundation</b>Led the shift to agile ways of working, coaching 30+ staff, and built a 50+ initiative roadmap; delivery timelines fell by 25%.</div>
+            <div><b>Digital performance management · pan-African COVID-19 vaccine program</b>Ran the PMO and daily war rooms for 45M+ vaccines; managed the tracking platform used in 45+ countries, doubling the data on its dashboards.</div>
+            <div><b>Critical minerals processing strategy · East African country</b>Evaluated supply chains across 11 commodities and built 3 business cases (NPV, IRR, payback); the ministry published the strategy to attract investors.</div>
+            <div><b>Construction supply chain &amp; digital marketplace · $25B housing program</b>Found $1.5–2B in potential savings and designed the revenue model for a B2B marketplace to close building-material gaps.</div>
+          </div>
+        </details>
+      </div>
+      <div class="item">
+        <div class="when">2023 – 2025</div>
+        <h4>Guzoye <span>· Co-Founder &amp; Product Lead (side project)</span></h4>
+        <p>A minibus-taxi hailing app prototype for Addis Ababa. I defined the product roadmap, go-to-market strategy, and rider and driver value propositions with a two-person engineering team.</p>
+      </div>
+      <div class="item">
+        <div class="when">2022</div>
+        <h4>Tamash Group <span>· Sales Engineer</span></h4>
+        <p>Grew sales of industrial marking machinery by 25% across 50+ industrial accounts.</p>
+      </div>
+      <div class="item">
+        <div class="when">2021 – 2022</div>
+        <h4>Repi-Wilmar Soap and Detergent <span>· Preventive Maintenance Planner</span></h4>
+        <p>Improved maintenance planning for a high-volume production line, cutting downtime by 10–20%.</p>
+      </div>
+      <div class="item">
+        <div class="when">2021</div>
+        <h4>Addis Ababa Science and Technology University <span>· BSc, Electromechanical Engineering</span></h4>
+        <p>Graduated with Very Great Distinction (GPA 3.76/4.0).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILT AT YALE -->
+  <section id="built" class="fade">
+    <div class="sec-head">
+      <h2>Built in AI Foundations for Managers</h2>
+      <span class="kicker">MGT 409 · Fall 2026 · Honors</span>
+    </div>
+    <div class="project">
+      <div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true" data-img="assets/stagecraft-resolve.jpg" data-cap="Resolve an issue: a projector dies before a panel. Safety check → Triage → Solver → Comms hand off in 27 seconds for $0.0026.">Day-of fix</button>
+          <button class="tab" role="tab" aria-selected="false" data-img="assets/stagecraft-brief.jpg" data-cap="Overview: the AI daily brief ranks today's priorities, and a tab assistant drafts changes that wait for a person's OK.">Daily brief</button>
+        </div>
+        <figure class="shot">
+          <img id="shot" src="assets/stagecraft-resolve.jpg" alt="Stagecraft AI screenshot" loading="lazy">
+          <figcaption id="cap">Resolve an issue: a projector dies before a panel. Safety check → Triage → Solver → Comms hand off in 27 seconds for $0.0026.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <span class="badge">Final project</span>
+        <h3>Stagecraft AI</h3>
+        <p>An agentic planner for conferences and summits, modeled on the Yale Black Venture Summit, which I help run. It keeps the whole event plan in one place and lets AI agents watch it for you.</p>
+        <ul class="clean">
+          <li><b>18 narrow agents</b>, each with structured output and only the tools its job needs</li>
+          <li><b>Inbox Watcher</b> sorts email, flags problems, drafts replies, and quarantines phishing and prompt injection</li>
+          <li><b>Three-agent re-planning</b> when something breaks on the day: about 27 seconds versus roughly 45 minutes by hand</li>
+          <li><b>Three safety layers</b>: an injection firewall, a rule checker against impossible schedules, and token and dollar limits</li>
+          <li><b>Humans stay in charge</b>: nothing changes until a person clicks Confirm, and every AI call is metered</li>
+        </ul>
+        <a class="btn ghost" href="https://github.com/Kalab-yale/mgt409-final-stagecraft" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY TA -->
+  <section id="ta" class="fade">
+    <div class="sec-head">
+      <h2>Why I'd like to TA</h2>
+      <span class="kicker">for the next offering of MGT 409</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="n">01</div>
+        <h4>Engineer first</h4>
+        <p>I trained as an electromechanical engineer before I went into consulting, so the technical side doesn't scare me. I'm used to breaking a system into its parts and working out why something isn't behaving the way it should.</p>
+      </div>
+      <div class="card">
+        <div class="n">02</div>
+        <h4>I took the course as a consultant</h4>
+        <p>Many classmates come from consulting or want to go into it. I took MGT 409 with that background, so I can share what clicked for me, where I struggled, and how it changed the way I think about advising businesses on AI.</p>
+      </div>
+      <div class="card">
+        <div class="n">03</div>
+        <h4>I've led product before</h4>
+        <p>At Guzoye I led product for an app with a two-person engineering team, and at McKinsey I turned leadership requirements into specs for developers. I'd bring that mindset to project teams: start from the user's problem, keep the scope small, and get something working.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASK -->
+  <section id="ask" class="fade">
+    <div class="ask-wrap">
+      <div>
+        <h2>Still curious?</h2>
+        <p>Here is a very small "agent." There's no model behind it, just answers I wrote myself, which felt like the honest way to do it on a static page.</p>
+      </div>
+      <div class="ask" aria-label="Ask my résumé">
+        <div class="ask-head">
+          <div class="ask-title"><span class="dot"></span> Ask my résumé</div>
+          <div class="ask-note">scripted · 0 tokens · $0.00</div>
+        </div>
+        <div class="ask-body" id="chat" aria-live="polite">
+          <div class="bubble a">Hi! Every answer here was written by Kalab. Pick a question below.</div>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <h2>Prefer one page?</h2>
+      <div class="cta">
+        <a class="btn" href="assets/Kalab-Dagem-Resume.pdf" target="_blank" rel="noopener">Open the 1-page résumé ↗</a>
+        <a class="btn ghost" href="assets/Kalab-Dagem-Resume.pdf" download>Download PDF</a>
+      </div>
+    </div>
+    <p class="fine">Built with an AI coding agent, which felt fitting. Every word on the page was reviewed by me.</p>
+  </div>
+</footer>
+
+<script>
+  /* ---------- Contact reveal ---------- */
+  const CONTACT = {
+    email: {
+      label: 'Email',
+      value: 'kalab.dagem@yale.edu',
+      copy: 'kalab.dagem@yale.edu',
+      open: 'mailto:kalab.dagem@yale.edu',
+      openText: 'Write an email ↗'
+    },
+    linkedin: {
+      label: 'LinkedIn',
+      value: 'linkedin.com/in/kalab-dagem',
+      copy: 'https://www.linkedin.com/in/kalab-dagem',
+      open: 'https://www.linkedin.com/in/kalab-dagem',
+      openText: 'Open profile ↗'
+    },
+    github: {
+      label: 'GitHub',
+      value: 'github.com/Kalab-yale',
+      copy: 'https://github.com/Kalab-yale',
+      open: 'https://github.com/Kalab-yale',
+      openText: 'Open profile ↗',
+      projects: [
+        { name: 'Stagecraft AI', note: 'MGT 409 final project: an agentic planner for conferences', url: 'https://github.com/Kalab-yale/mgt409-final-stagecraft' }
+      ]
+    }
+  };
+
+  const panel = document.getElementById('reveal');
+  const revealBtns = document.querySelectorAll('[data-reveal]');
+
+  function el(tag, attrs = {}, text) {
+    const n = document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function copyText(text, btn) {
+    const done = () => { const t = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(() => (btn.textContent = t), 1400); };
+    const fallback = () => {
+      const ta = el('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove(); done();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function showContact(key) {
+    const c = CONTACT[key];
+    panel.replaceChildren();
+    panel.appendChild(el('div', { class: 'rp-label' }, c.label));
+    const row = el('div', { class: 'rp-row' });
+    row.appendChild(el('span', { class: 'rp-value' }, c.value));
+    const copyBtn = el('button', { class: 'small-btn', type: 'button' }, 'Copy');
+    copyBtn.addEventListener('click', () => copyText(c.copy, copyBtn));
+    row.appendChild(copyBtn);
+    const open = el('a', { class: 'small-btn', href: c.open }, c.openText);
+    if (!c.open.startsWith('mailto:')) { open.target = '_blank'; open.rel = 'noopener'; }
+    row.appendChild(open);
+    panel.appendChild(row);
+    if (c.projects) {
+      const ul = el('ul', { class: 'rp-list' });
+      c.projects.forEach((p) => {
+        const li = el('li');
+        const left = el('div');
+        left.appendChild(el('b', {}, p.name));
+        left.appendChild(el('small', {}, p.note));
+        const a = el('a', { class: 'small-btn', href: p.url, target: '_blank', rel: 'noopener' }, 'View repo ↗');
+        li.append(left, a);
+        ul.appendChild(li);
+      });
+      panel.appendChild(ul);
+    }
+  }
+
+  revealBtns.forEach((b) => b.addEventListener('click', () => {
+    const key = b.dataset.reveal;
+    const wasOpen = b.getAttribute('aria-expanded') === 'true';
+    revealBtns.forEach((x) => x.setAttribute('aria-expanded', 'false'));
+    if (wasOpen) { panel.classList.remove('open'); return; }
+    b.setAttribute('aria-expanded', 'true');
+    showContact(key);
+    panel.classList.add('open');
+  }));
+
+  /* ---------- Ask my résumé (scripted) ---------- */
+  const QA = [
+    { q: "Why TA this course?",
+      a: "Honestly, because I enjoyed it and I'm not done learning it. Building Stagecraft taught me a lot about what it takes to get an AI idea working in practice, and helping others through the same process seems like the best way to keep learning." },
+    { q: "What did you build?",
+      a: "Stagecraft AI, an agentic planner for conferences, modeled on the Yale Black Venture Summit. Narrow agents read the inbox, write a daily brief, and re-plan the day when something breaks. A person approves every change, and every AI call is metered." },
+    { q: "What did you do before Yale?",
+      a: "Four years at McKinsey in Addis Ababa, mostly on public- and social-sector work across Africa: a continent-wide vaccine program, startup advising, and national strategy projects. Before that, I was an electromechanical engineer at a soap factory and a sales engineer." },
+    { q: "Do you actually code?",
+      a: "Enough to build things, and I'm still learning. In MGT 409 I built working apps with FastAPI, PydanticAI, and React, and the code is on GitHub. Before that, I mostly used Python and Excel for analysis and dashboards." },
+    { q: "What's Guzoye?",
+      a: "A minibus-taxi hailing app prototype I co-founded in Addis Ababa. Most people there get around in shared minibuses, and we wanted to make trips more reliable for riders and routes more efficient for drivers. I led product alongside a two-person engineering team." }
+  ];
+
+  const chat = document.getElementById('chat');
+  const chips = document.getElementById('chips');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy = false;
+
+  QA.forEach((item) => {
+    const b = el('button', { class: 'chip', type: 'button' }, item.q);
+    b.addEventListener('click', () => ask(item, b));
+    chips.appendChild(b);
+  });
+
+  function ask(item, chip) {
+    if (busy) return;
+    busy = true;
+    chip.classList.add('used');
+    while (chat.children.length > 1) chat.removeChild(chat.lastChild);
+    chat.appendChild(el('div', { class: 'bubble q' }, item.q));
+    const a = el('div', { class: 'bubble a' });
+    chat.appendChild(a);
+    if (reduce) { a.textContent = item.a; busy = false; return; }
+    const caret = el('span', { class: 'caret' });
+    const text = document.createTextNode('');
+    a.append(text, caret);
+    const words = item.a.split(' ');
+    let i = 0;
+    setTimeout(function tick() {
+      text.data += (i ? ' ' : '') + words[i++];
+      if (i < words.length) setTimeout(tick, 28 + Math.random() * 40);
+      else { caret.remove(); busy = false; }
+    }, 350);
+  }
+
+  /* ---------- Screenshot tabs ---------- */
+  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', 'false'));
+    t.setAttribute('aria-selected', 'true');
+    document.getElementById('shot').src = t.dataset.img;
+    document.getElementById('cap').textContent = t.dataset.cap;
+  }));
+
+  /* ---------- Fade in on scroll ---------- */
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.08 });
+  document.querySelectorAll('.fade').forEach((n) => io.observe(n));
+</script>
+</body>
+</html>
